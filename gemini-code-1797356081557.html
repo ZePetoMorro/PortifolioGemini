@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabriel Bitencourt — Portfólio Profissional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #131926;
+      --bg-card: #1a2234;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --border: #263147;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    /* Navegação */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Cabeçalho com Textura de Plano de Fundo */
+    header {
+      position: relative;
+      padding: 7rem 5% 6rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      /* Textura de grade pontilhada + gradiente radial sutil */
+      background-color: var(--bg-primary);
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 65%),
+        radial-gradient(#263147 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    header h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+    }
+
+    header p {
+      max-width: 640px;
+      margin: 0 auto 2rem;
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0f19;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      background: var(--bg-secondary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+    }
+
+    /* Seções Gerais */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 5%;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+    }
+
+    /* Sobre Mim */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 2.5rem;
+      background: var(--bg-secondary);
+      padding: 2.5rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .skills-box h3 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .tag {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    /* Projetos em Destaque */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Contato */
+    .contact-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.75rem;
+    }
+
+    .contact-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.85rem 1.4rem;
+      border-radius: 10px;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 5%;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        gap: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegação -->
+  <nav>
+    <a href="#" class="logo">Gabriel<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre Mim</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <!-- Cabeçalho com Textura -->
+  <header>
+    <span class="badge">Técnico em Informática para Internet • Licenciando em Informática</span>
+    <h1>Gabriel Bitencourt</h1>
+    <p>Desenvolvimento Web, Design Digital e Soluções Tecnológicas. Combinando base técnica sólida em programação com criatividade e comunicação.</p>
+    <div class="btn-group">
+      <a href="#projetos" class="btn btn-primary">Ver Projetos</a>
+      <a href="#contato" class="btn btn-outline">Entrar em Contato</a>
+    </div>
+  </header>
+
+  <!-- Seção Sobre Mim -->
+  <section id="sobre">
+    <h2 class="section-title">Sobre Mim</h2>
+    <p class="section-subtitle">Formação acadêmica, trajetória técnica e habilidades principais.</p>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Olá! Sou <strong>Gabriel Bitencourt Borges dos Santos</strong>, natural de Natal/RN. Possuo formação técnica em <strong>Informática para Internet</strong> pelo IFRN (Campus Natal – Zona Norte) e atualmente curso <strong>Licenciatura em Informática</strong> no IFRN, após ter cursado Ciências e Tecnologia na UFRN.</p>
+        <p>Tenho experiência prática com desenvolvimento web, design gráfico e ensino de idiomas (Inglês completo pela Watford, com vivência como professor particular e voluntário), além de sólida experiência em atendimento direto ao público e trabalho sob alta demanda no setor de hotelaria e gastronomia.</p>
+      </div>
+
+      <div class="skills-box">
+        <h3>Competências & Tecnologias</h3>
+        <div class="tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">PHP</span>
+          <span class="tag">Lógica de Programação</span>
+          <span class="tag">Photoshop & Illustrator</span>
+          <span class="tag">Inglês Fluente</span>
+          <span class="tag">Atendimento & Comunicação</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Projetos em Destaque -->
+  <section id="projetos">
+    <h2 class="section-title">Projetos em Destaque</h2>
+    <p class="section-subtitle">Trabalhos, estudos e iniciativas selecionadas (substitua os links abaixo pelos seus repositórios ou demos).</p>
+
+    <div class="projects-grid">
+
+      <!-- Projeto 1 -->
+      <article class="project-card">
+        <div>
+          <div class="project-tag">Design & Ilustração</div>
+          <h3>Portfólio de Design Gráfico (@gabsbiten)</h3>
+          <p>Criação de identidades visuais, peças de comunicação institucional e ilustrações digitais produzidas com Adobe Photoshop e Illustrator.</p>
+        </div>
+        <a href="https://instagram.com/gabsbiten" target="_blank" rel="noopener noreferrer" class="project-link">
+          Ver trabalhos →
+        </a>
+      </article>
+
+      <!-- Projeto 2 -->
+      <article class="project-card">
+        <div>
+          <div class="project-tag">Lógica & Jogos</div>
+          <h3>Protótipos Interativos e Mecânicas de Jogos</h3>
+          <p>Experimentos de lógica de programação em JavaScript explorando sistemas interativos, interfaces temáticas e mecânicas inspiradas em jogos de estratégia.</p>
+        </div>
+        <a href="https://github.com/ZePetoMorro" target="_blank" rel="noopener noreferrer" class="project-link">
+          Explorar código →
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Seção Contato -->
+  <section id="contato">
+    <div class="contact-box">
+      <h2 class="section-title">Vamos Conversar?</h2>
+      <p class="section-subtitle">Disponível para oportunidades em tecnologia, projetos web, design e atendimento.</p>
+
+      <div class="contact-links">
+        <a href="mailto:gabrielbbs09@gmail.com" class="contact-item">
+          ✉️ gabrielbbs09@gmail.com
+        </a>
+        <a href="tel:+5584992196099" class="contact-item">
+          📱 (84) 99219-6099
+        </a>
+        <a href="https://instagram.com/gabsbiten" target="_blank" rel="noopener noreferrer" class="contact-item">
+          🎨 @gabsbiten
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Gabriel Bitencourt Borges dos Santos • Natal, RN</p>
+  </footer>
+
+</body>
+</html>
